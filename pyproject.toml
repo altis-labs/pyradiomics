@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61.0", "numpy", "versioneer"]
+requires = ["setuptools>=61.0", "numpy<2.0", "versioneer"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -10,7 +10,7 @@ authors = [
 ]
 description = "Radiomics features library for python"
 readme = "README.md"
-requires-python =">=3.5"
+requires-python =">=3.9"
 license = { file = "LICENSE.txt"}
 keywords = [ "radiomics", "cancerimaging", "medicalresearch", "computationalimaging" ]
 classifiers = [
@@ -29,7 +29,7 @@ classifiers = [
     'Topic :: Scientific/Engineering :: Bio-Informatics'
 ]
 dependencies = [
-    "numpy",
+    "numpy<2.0",
     "SimpleITK",
     "PyWavelets",
     "pykwalify",
@@ -45,3 +45,9 @@ pyradiomics = "radiomics.scripts.__init__:parse_args"
 "Documentation" = "https://pyradiomics.readthedocs.io/en/latest/index.html"
 "Docker" = "https://hub.docker.com/r/radiomics/pyradiomics/"
 "Github" = "https://github.com/AIM-Harvard/pyradiomics"
+
+[dependency-groups]
+dev = [
+    "pip>=25.3",
+    "rich>=14.2.0",
+]

@@ -1,0 +1,19 @@
+FROM python:3.11-slim
+
+WORKDIR /build
+
+# Install build dependencies
+RUN apt-get update && \
+    apt-get install -y gcc g++ && \
+    rm -rf /var/lib/apt/lists/*
+
+# Install build tools
+RUN pip install --no-cache-dir build
+
+# Copy source files
+COPY . .
+
+# Build the wheel
+RUN python -m build --wheel
+
+# The wheel will be in /build/dist/
